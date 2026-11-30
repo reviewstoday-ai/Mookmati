@@ -37,8 +37,11 @@ PRODUCT_SLUG = {p["code"]: p["slug"] for cat, items in CATALOG.items() if not ca
 def _num(price): return int(price.replace(",", "")) if price else 0
 PBY = {p["code"]: dict(p, cat=cat) for cat, items in CATALOG.items() if not cat.startswith("_") for p in items}
 CAT_LABEL = {"bedsheets": "Bedsheets", "sarees": "Sarees", "handloom": "Handloom", "jewellery": "Jewellery", "home-decor": "Home Decor", "serveware": "Serveware", "handicrafts": "Handicrafts"}
-CAT_SLUG_PREFIX = {"bedsheets": "bedsheet-", "sarees": "saree-", "jewellery": "jewellery-", "home-decor": "table-runner-"}
-PAGE_CATS = [c for c in ("bedsheets", "sarees", "jewellery", "home-decor") if CATALOG.get(c)]
+CAT_SLUG_PREFIX = {"bedsheets": "bedsheet-", "sarees": "saree-", "handloom": "handloom-", "jewellery": "jewellery-", "home-decor": "table-runner-"}
+# Subsections inside a category page. A product joins one with "sub": "<key>" in products.json.
+SUBCATS = {"handloom": [("suits", "Suits", "Unstitched three piece suit fabrics: kurti, dupatta and salwar, handwoven on traditional looms.")]}
+SUB_LABEL = {c: {k: n for k, n, _ in subs} for c, subs in SUBCATS.items()}
+PAGE_CATS = [c for c in ("bedsheets", "sarees", "handloom", "jewellery", "home-decor") if CATALOG.get(c)]
 def cat_href(s):
     return f"{s}.html" if s in PAGE_CATS else f"shop.html#{s}"
 def cat_min_price(s):
@@ -338,7 +341,7 @@ about = f"""
         <li><strong>Makers.</strong> We work with artisans and small workshops, and we pay fairly for their skill and time.</li>
         <li><strong>Pace.</strong> Handmade work takes time. We would rather wait for a piece than rush the people making it.</li>
       </ul>
-      <p>We began with hand block-printed bedsheets from Rajasthan, and now also offer handloom sarees (never silk) and jewellery. Handloom fabrics, home decor, serveware and handicrafts will follow as we find artisans whose work we are proud to share.</p>
+      <p>We began with hand block-printed bedsheets from Rajasthan, and now also offer handloom sarees (never silk), handloom suits and jewellery. Stoles, dupattas, home decor, serveware and handicrafts will follow as we find artisans whose work we are proud to share.</p>
     </div>
   </section>
   <section>
@@ -745,6 +748,7 @@ PDETAIL = {p["code"]: {"title": p["title"], "lead": p["lead"], "points": p["poin
 
 GPC = {"bedsheets": "Home & Garden > Linens & Bedding > Bedding > Bed Sheets",
        "sarees": "Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing > Saris & Lehengas",
+       "handloom": "Apparel & Accessories > Clothing > Traditional & Ceremonial Clothing",
        "jewellery": "Apparel & Accessories > Jewelry",
        "home-decor": "Home & Garden > Linens & Bedding > Table Linens > Table Runners"}
 
@@ -828,6 +832,7 @@ bedsheets_page = f"""
 # Category landing pages for sarees and jewellery
 CAT_INTRO = {
     "sarees": ("Handloom Sarees", "Handwoven mul cotton, Bengal handloom, linen and Ajrakh sarees. No silk: every saree here is chosen in the spirit of ahimsa."),
+    "handloom": ("Handloom", "Suit fabrics, stoles and dupattas handwoven on traditional looms, chosen in the spirit of ahimsa."),
     "jewellery": ("Jewellery", "Handcrafted earrings, necklace sets and danglers to complete your look."),
     "home-decor": ("Table Runners", "Rajasthani waxed handblock print table runners on 100% pure cotton, made to order."),
 }
@@ -868,6 +873,16 @@ RUNNER_STORY = f"""
 def category_page(s):
     h1, intro = CAT_INTRO[s]
     cards = "".join(product_card(*p, idx=i) for i, p in enumerate(PRODUCTS[s]))
+    if s in SUBCATS:
+        cards = ""
+        for k, (sk, sn, sl) in enumerate(SUBCATS[s]):
+            _sp = [p for p in PRODUCTS[s] if PBY[p[0]].get("sub") == sk]
+            if _sp:
+                cards += (f'\n      </div>\n      <div class="shopcat" id="{sk}"{' style="padding-top:0;"' if not cards else ''}><h2>{sn}</h2><p class="lead">{sl}</p></div>\n      <div class="products">'
+                          + "".join(product_card(*p, idx=i) for i, p in enumerate(_sp)))
+        _rest = [p for p in PRODUCTS[s] if not PBY[p[0]].get("sub")]
+        if _rest:
+            cards += '\n      </div>\n      <div class="shopcat"><h2>More ' + CAT_LABEL[s].lower() + '</h2></div>\n      <div class="products">' + "".join(product_card(*p, idx=i) for i, p in enumerate(_rest))
     return f"""
   <section class="pagehead print">
     <div class="wrap">
@@ -885,7 +900,7 @@ def category_page(s):
     </div>
   </section>
 """ + (RUNNER_STORY if s == "home-decor" else "")
-CAT_PAGES = {c: category_page(c) for c in PAGE_CATS if c != "bedsheets"}
+CAT_PAGES = {c: re.sub(r'<div class="products">\s*</div>\s*', "", category_page(c)) for c in PAGE_CATS if c != "bedsheets"}
 
 def product_gallery(code, n):
     return [f"images/{code}.jpg" if os.path.exists(f"{OUT}/images/{code}.jpg") else product_img(code)] + \
@@ -921,7 +936,7 @@ for cat in [c for c in CATALOG if not c.startswith("_")]:
         body = f"""
   <section>
     <div class="wrap">
-      <p style="font-size:14px;color:var(--muted);margin-bottom:24px;"><a href="index.html">Home</a> / <a href="{cat_href(cat)}">{label}</a> / {name}</p>
+      <p style="font-size:14px;color:var(--muted);margin-bottom:24px;"><a href="index.html">Home</a> / <a href="{cat_href(cat)}">{label}</a> / {(f'<a href="{cat_href(cat)}#{p["sub"]}">{SUB_LABEL[cat][p["sub"]]}</a> / ') if p.get("sub") in SUB_LABEL.get(cat, {}) else ""}{name}</p>
       <div class="split" style="align-items:start;">
         <div><img src="{img}" alt="{esc(d['title'])}" fetchpriority="high" style="width:100%;height:auto;border-radius:14px;display:block;">{thumbs}</div>
         <div>
@@ -963,7 +978,8 @@ LLMS = """# Mookmati, The Silent Earth Studio
 ## Products
 - [Hand block-printed cotton bedsheets](https://mookmati.in/bedsheets.html): category overview, sizes, care and FAQs
 """ + "".join(f"- [{p['name']}](https://mookmati.in/{p['slug']}.html): {p['desc']} Rs {p['price']}\n" for p in CATALOG["bedsheets"]) + """""" + "".join(f"\n## {CAT_INTRO[c][0]}\n- [{CAT_INTRO[c][0]}](https://mookmati.in/{c}.html): {CAT_INTRO[c][1]}\n" + "".join(f"- [{p['name']}](https://mookmati.in/{p['slug']}.html): Rs {p['price']}\n" for p in CATALOG[c]) for c in CAT_PAGES) + """
-- [All products](https://mookmati.in/shop.html): handloom, home decor, serveware and handicrafts coming soon
+- [Handloom](https://mookmati.in/handloom.html): handwoven three piece suit fabrics (kurti, dupatta and salwar)
+- [All products](https://mookmati.in/shop.html): home decor, serveware and handicrafts coming soon
 
 ## About and policies
 - [About Mookmati](https://mookmati.in/about.html)
@@ -981,7 +997,7 @@ PAGES = [
 ] + [(c, None, CAT_PAGES[c], f"{CAT_INTRO[c][0]} | Mookmati",
       CAT_INTRO[c][1] + " Free shipping across India. Order on WhatsApp.") for c in CAT_PAGES] + [
     ("shop", "Shop", shop, "Shop | Mookmati",
-     "Shop hand block-printed cotton bedsheets, handloom sarees (no silk) and jewellery. Handloom, home decor, serveware and handicrafts coming soon. Order on WhatsApp. Free shipping in India, bedsheets above Rs 1,000."),
+     "Shop hand block-printed cotton bedsheets, handloom sarees (no silk), handloom suits and jewellery. Serveware and handicrafts coming soon. Order on WhatsApp. Free shipping in India, bedsheets above Rs 1,000."),
     ("about", "About", about, "About Us | Mookmati",
      "Mookmati is named after Acharya Vidyasagar Ji's epic and guided by ahimsa, the path of non-violence."),
     ("contact", "Contact", contact, "Contact Us | Mookmati",
