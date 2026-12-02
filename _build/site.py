@@ -683,6 +683,8 @@ def care_link(cat, name=""):
     anc = CARE_ANCHOR.get(cat, "")
     if cat == "sarees":
         anc = "vegan-silk" if "vegan silk" in name.lower() else "mul"
+    if cat == "handloom" and "silk" in PBY.get(next((c for c, v in PBY.items() if v["name"] == name), ""), {}).get("fabric", "").lower():
+        anc = "vegan-silk"
     return f'For product care info, visit our <a href="wash-care.html{"#" + anc if anc else ""}">Wash &amp; Care</a> page.'
 
 footer = f"""<footer class="mk mk-footer2">
