@@ -2,6 +2,27 @@
   "_readme": "Mookmati product catalogue. Newest first. Add a product by adding an object to the right category list; put its photo at images/<code>.webp. Then run: python3 _build/site.py Sarees and jewellery are imported from the parent brand sareebari.com (field 'source'); 'images' is the number of photos (images/<code>.jpg, <code>-2.jpg, ...).",
   "bedsheets": [
     {
+      "code": "MK-BS-024",
+      "slug": "bedsheet-rani-trishala",
+      "name": "Rani Trishala Block Print Bedsheet",
+      "price": "1,100",
+      "title": "Rani Trishala Block Print Bedsheet, 100% Cotton 300 Thread Count, Hand Block Print with Natural Dyes, Cobalt Flower Bootis on White with Royal Vine Border, King Size 108 x 100",
+      "note": "Cobalt flower bootis on crisp white cotton, framed by a royal vine border with medallions, checks and fine stripes. 100% cotton, 300 thread count, hand block printed with natural dyes, with matching pillow covers. King size 108 x 100 in.",
+      "lead": "A queen's calm, on your bed. Named after Rani Trishala, mother of Lord Mahavira, this sheet carries her quiet grace: cobalt flower bootis bloom on crisp white cotton, framed by a royal vine border with medallions, checks and fine stripes. Hand block printed with natural dyes, so no living being is harmed in the making.",
+      "points": [
+        "100% cotton, 300 thread count",
+        "Hand block print with natural dyes",
+        "Cobalt flower bootis on crisp white cotton, with a royal vine border of medallions, checks and fine stripes",
+        "Matching pillow covers",
+        "Vegan and Jain friendly",
+        "King size: 108 x 100 inches",
+        "Free shipping across India on bedsheet orders above Rs 1,000"
+      ],
+      "desc": "Rani Trishala Block Print Bedsheet: a queen's calm, on your bed. Named after Rani Trishala, mother of Lord Mahavira. Cobalt flower bootis bloom on crisp white cotton, framed by a royal vine border with medallions, checks and fine stripes. 100% cotton, 300 thread count. Hand block printed with natural dyes, so no living being is harmed in the making. Matching pillow covers. Vegan and Jain friendly. King size 108 x 100 inches. Free shipping across India on bedsheet orders above Rs 1,000.",
+      "instagram": "https://www.instagram.com/mookmatistudio/p/DgmSI8hH-TI/",
+      "added": "2026-12-06"
+    },
+    {
       "code": "MK-BS-023",
       "slug": "bedsheet-jal-mahal",
       "name": "Jal Mahal Cotton Bedsheet",
