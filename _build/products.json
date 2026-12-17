@@ -2,6 +2,27 @@
   "_readme": "Mookmati product catalogue. Newest first. Add a product by adding an object to the right category list; put its photo at images/<code>.webp. Then run: python3 _build/site.py Sarees and jewellery are imported from the parent brand sareebari.com (field 'source'); 'images' is the number of photos (images/<code>.jpg, <code>-2.jpg, ...).",
   "bedsheets": [
     {
+      "code": "MK-BS-025",
+      "slug": "bedsheet-swarna-mahal",
+      "name": "Swarna Mahal Block Print Bedsheet",
+      "price": "1,200",
+      "title": "Swarna Mahal Hawa Mahal Inspired Block Print Bedsheet, 100% Cotton 300 Thread Count, Golden Palace Arches and Royal Elephants on Sky Blue, King Size 108 x 100",
+      "note": "Soft sky blue cotton, block printed in gold with palace arches inspired by Rajasthan's grand havelis and a procession of royal elephants among white leaf sprigs. 100% cotton, 300 thread count, super soft. King size 108 x 100 in.",
+      "lead": "A golden palace on your bed. Inspired by the Hawa Mahal, this soft sky blue cotton sheet is printed in gold with palace arches inspired by Rajasthan's grand havelis and a procession of royal elephants among white leaf sprigs. Block printed, super soft and made with kindness, in the spirit of ahimsa.",
+      "points": [
+        "100% cotton, 300 thread count",
+        "Super soft fabric",
+        "Golden block prints of palace arches and royal elephants on sky blue, with white leaf sprigs",
+        "Inspired by the Hawa Mahal and Rajasthan's grand havelis",
+        "Vegan and Jain friendly",
+        "King size: 108 x 100 inches",
+        "Free shipping across India on bedsheet orders above Rs 1,000"
+      ],
+      "desc": "Swarna Mahal Block Print Bedsheet: a golden palace on your bed. Inspired by the Hawa Mahal. Soft sky blue cotton, printed in gold with palace arches inspired by Rajasthan's grand havelis and a procession of royal elephants among white leaf sprigs. 100% cotton, 300 thread count, super soft. Block printed and made with kindness, in the spirit of ahimsa. Vegan and Jain friendly. King size 108 x 100 inches. Free shipping across India on bedsheet orders above Rs 1,000.",
+      "instagram": "https://www.instagram.com/mookmatistudio/p/DhCeMQylLLB/",
+      "added": "2026-12-17"
+    },
+    {
       "code": "MK-BS-024",
       "slug": "bedsheet-rani-trishala",
       "name": "Rani Trishala Block Print Bedsheet",
